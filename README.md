@@ -108,7 +108,7 @@ The extension verifies `X-Sendmux-Signature` against the exact request body befo
 
 ## Qubrics developer tools
 
-At Qubrics, we're building Marketing APIs for AI. Gateway will route requests like data enrichment and email validation to partner APIs at each partner's list price. Hosted covers services we run, starting with agent mailboxes. With Connectors, your team connects its own accounts once, starting with Gmail, Outlook and SMTP for sending. Agents will use one API key, one prepaid wallet and the same SDKs, CLI and MCP tools across all three. Email is live today; more categories ship on the roadmap.
+At Qubrics, we're building Marketing APIs for AI. Gateway will route requests like data enrichment and email validation to partner APIs at each partner's list price. Hosted covers services we run, starting with agent mailboxes and managed sending. With Connectors, your team connects its own accounts once, starting with Gmail, Outlook and SMTP for sending. Agents will use one API key, one prepaid wallet and the same SDKs, CLI and MCP tools across all three. Email is live today; more categories ship on the roadmap.
 
 - **[Agent mailboxes](https://qubrics.com/product/inboxes/)** let agents receive, search, organise and reply to email. See the [mailbox guide](https://qubrics.com/docs/mailboxes).
 - **[Qubrics MCP](https://qubrics.com/docs/ai-integrations/mcp)** connects AI clients to authorised Management, Mailbox and Sending tools. Connect to `https://mcp.qubrics.com/mcp` or install [`qubrics-mcp` from PyPI](https://pypi.org/project/qubrics-mcp/).
