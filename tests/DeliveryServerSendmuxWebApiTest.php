@@ -24,6 +24,16 @@ final class DeliveryServerSendmuxWebApiTest extends TestCase
         self::assertSame('username', $behaviours['webhookSecretHandler']['passwordField']);
     }
 
+    public function testCredentialHelpPointsToQubricsAndKeepsTheKeyPrefixes(): void
+    {
+        $help = (new DeliveryServerSendmuxWebApi())->attributeHelpTexts();
+
+        self::assertStringContainsString('Qubrics', $help['password']);
+        self::assertStringContainsString('smx_mbx_', $help['password']);
+        self::assertStringContainsString('Qubrics', $help['webhook_secret']);
+        self::assertStringContainsString('whsec_', $help['webhook_secret']);
+    }
+
     public function testSendingKeyRuleAcceptsMailboxKeyAndRejectsRootKey(): void
     {
         $server = new DeliveryServerSendmuxWebApi();

@@ -6,7 +6,7 @@
          failOnRisky="true"
          failOnWarning="true">
     <testsuites>
-        <testsuite name="Sendmux MailWizz extension">
+        <testsuite name="Qubrics MailWizz extension">
             <directory suffix="Test.php">tests</directory>
         </testsuite>
     </testsuites>

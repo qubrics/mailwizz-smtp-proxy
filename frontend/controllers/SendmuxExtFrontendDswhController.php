@@ -3,14 +3,14 @@
 Yii::import('frontend.controllers.DswhController');
 
 /**
- * Sendmux Sending API Webhook Controller
+ * Qubrics Sending API Webhook Controller
  *
- * Handles webhook events from Sendmux for bounce and complaint processing.
+ * Handles webhook events from Qubrics for bounce and complaint processing.
  *
  * @package MailWizz Extension
- * @author Sendmux Team <contact@sendmux.ai>
- * @link https://sendmux.ai
- * @copyright 2026 Sendmux
+ * @author Qubrics Team <contact@qubrics.com>
+ * @link https://qubrics.com
+ * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
  * @version 0.3.1
  */
@@ -101,7 +101,7 @@ class SendmuxExtFrontendDswhController extends DswhController
     }
 
     /**
-     * Process Sendmux webhook events
+     * Process Qubrics webhook events
      *
      * @param DeliveryServer $server
      * @return void
@@ -110,14 +110,14 @@ class SendmuxExtFrontendDswhController extends DswhController
     {
         $contentLength = (string)request()->getServer('CONTENT_LENGTH', '');
         if ($contentLength === '' || !ctype_digit($contentLength)) {
-            Yii::log('Sendmux webhook request is missing a valid content length', 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook request is missing a valid content length', 'warning', 'sendmux.webhook');
             (new Response())->setStatusCode(411)->send();
             app()->end();
             return;
         }
 
         if ((int)$contentLength > self::MAX_WEBHOOK_BODY_BYTES) {
-            Yii::log('Sendmux webhook request body exceeds the allowed size', 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook request body exceeds the allowed size', 'warning', 'sendmux.webhook');
             (new Response())->setStatusCode(413)->send();
             app()->end();
             return;
@@ -127,14 +127,14 @@ class SendmuxExtFrontendDswhController extends DswhController
         $rawBody = (string)request()->getRawBody();
 
         if (strlen($rawBody) > self::MAX_WEBHOOK_BODY_BYTES) {
-            Yii::log('Sendmux webhook request body exceeds the allowed size', 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook request body exceeds the allowed size', 'warning', 'sendmux.webhook');
             (new Response())->setStatusCode(413)->send();
             app()->end();
             return;
         }
 
         if (empty($rawBody)) {
-            Yii::log('Sendmux webhook received empty request body', 'error', 'sendmux.webhook');
+            Yii::log('Qubrics webhook received empty request body', 'error', 'sendmux.webhook');
             app()->end();
             return;
         }
@@ -142,7 +142,7 @@ class SendmuxExtFrontendDswhController extends DswhController
         $signature = (string)request()->getServer('HTTP_X_SENDMUX_SIGNATURE', '');
         $webhookSecret = (string)$server->username;
         if (!SendmuxWebhookSignatureVerifier::verify($rawBody, $signature, $webhookSecret)) {
-            Yii::log('Sendmux webhook signature verification failed', 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook signature verification failed', 'warning', 'sendmux.webhook');
             (new Response())->setStatusCode(401)->send();
             app()->end();
             return;
@@ -152,7 +152,7 @@ class SendmuxExtFrontendDswhController extends DswhController
         $payload = json_decode($rawBody, true);
 
         if (!$payload) {
-            Yii::log('Sendmux webhook failed to parse JSON', 'error', 'sendmux.webhook');
+            Yii::log('Qubrics webhook failed to parse JSON', 'error', 'sendmux.webhook');
             app()->end();
             return;
         }
@@ -167,7 +167,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             $events = [$payload];
         } else {
             // Invalid format
-            Yii::log('Sendmux webhook invalid event format: ' . json_encode($payload), 'error', 'sendmux.webhook');
+            Yii::log('Qubrics webhook invalid event format: ' . json_encode($payload), 'error', 'sendmux.webhook');
             app()->end();
             return;
         }
@@ -190,13 +190,13 @@ class SendmuxExtFrontendDswhController extends DswhController
      *
      * @param array $event
      * @param DeliveryServer $server
-     * @return bool|null False when Sendmux should retry the event
+     * @return bool|null False when Qubrics should retry the event
      */
     protected function processWebhookEvent(array $event, $server)
     {
         // Validate event structure
         if (!isset($event['type']) || !isset($event['data'])) {
-            Yii::log('Sendmux webhook event missing type or data: ' . json_encode($event), 'error', 'sendmux.webhook');
+            Yii::log('Qubrics webhook event missing type or data: ' . json_encode($event), 'error', 'sendmux.webhook');
             return;
         }
 
@@ -207,7 +207,7 @@ class SendmuxExtFrontendDswhController extends DswhController
         // legacy data.from fallback for existing installations.
         $returnPath = $eventData['sender'] ?? $eventData['from'] ?? null;
         if (!is_string($returnPath) || $returnPath === '') {
-            Yii::log('Sendmux webhook event missing sender field', 'error', 'sendmux.webhook');
+            Yii::log('Qubrics webhook event missing sender field', 'error', 'sendmux.webhook');
             return;
         }
 
@@ -216,7 +216,7 @@ class SendmuxExtFrontendDswhController extends DswhController
         // Transactional emails: bounce@domain.com
         $atPos = strpos($returnPath, '@');
         if ($atPos === false) {
-            Yii::log('Sendmux webhook invalid return path format: ' . $returnPath, 'error', 'sendmux.webhook');
+            Yii::log('Qubrics webhook invalid return path format: ' . $returnPath, 'error', 'sendmux.webhook');
             return;
         }
 
@@ -240,7 +240,7 @@ class SendmuxExtFrontendDswhController extends DswhController
         ]);
 
         if (empty($campaign)) {
-            Yii::log('Sendmux webhook campaign not found: ' . $campaignUid, 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook campaign not found: ' . $campaignUid, 'warning', 'sendmux.webhook');
             return;
         }
 
@@ -260,7 +260,7 @@ class SendmuxExtFrontendDswhController extends DswhController
         $subscriber = ListSubscriber::model()->findByAttributes($subscriberAttributes);
 
         if (empty($subscriber)) {
-            Yii::log('Sendmux webhook subscriber not found: ' . $subscriberUid . ' for campaign: ' . $campaignUid, 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook subscriber not found: ' . $subscriberUid . ' for campaign: ' . $campaignUid, 'warning', 'sendmux.webhook');
             return;
         }
 
@@ -274,7 +274,7 @@ class SendmuxExtFrontendDswhController extends DswhController
                 || CampaignDeliveryLogArchive::model()->countByAttributes($deliveryAttributes);
 
             if (!$hasDelivery) {
-                Yii::log('Sendmux webhook delivery record not found for authenticated server', 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook delivery record not found for authenticated server', 'warning', 'sendmux.webhook');
                 return false;
             }
         }
@@ -310,7 +310,7 @@ class SendmuxExtFrontendDswhController extends DswhController
      * @param string $errorMessage
      * @param string $campaignUid
      * @param string $subscriberUid
-     * @return bool|null False when Sendmux should retry the event
+     * @return bool|null False when Qubrics should retry the event
      */
     protected function processComplaint(
         Campaign $campaign,
@@ -325,7 +325,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             (int)$subscriber->subscriber_id
         ));
         if (!mutex()->acquire($mutexKey, 10)) {
-            Yii::log('Sendmux webhook complaint lock unavailable for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook complaint lock unavailable for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
             return false;
         }
 
@@ -337,7 +337,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             $transaction = db()->beginTransaction();
             if (!$subscriber->refresh()) {
                 $transaction->rollback();
-                Yii::log('Sendmux webhook complaint subscriber refresh failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook complaint subscriber refresh failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
                 return false;
             }
             $transaction->commit();
@@ -345,7 +345,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             // Blacklist before MailWizz's default feedback action can change
             // a confirmed subscriber to unsubscribed.
             if (!$this->ensureSubscriberSuppressed($subscriber, $errorMessage)) {
-                Yii::log('Sendmux webhook complaint blacklist failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook complaint blacklist failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
                 return false;
             }
 
@@ -354,7 +354,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             $fbl->takeActionAgainstSubscriberWithCampaign($subscriber, $campaign);
 
             if (!$this->feedbackActionPersisted($fbl, $subscriber, $campaign)) {
-                Yii::log('Sendmux webhook complaint action failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook complaint action failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
                 return false;
             }
 
@@ -363,11 +363,11 @@ class SendmuxExtFrontendDswhController extends DswhController
             if ($transaction !== null && $transaction->getActive()) {
                 $transaction->rollback();
             }
-            Yii::log('Sendmux webhook complaint processing failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook complaint processing failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
             return false;
         } finally {
             if (!mutex()->release($mutexKey)) {
-                Yii::log('Sendmux webhook complaint lock release failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook complaint lock release failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
             }
         }
     }
@@ -381,7 +381,7 @@ class SendmuxExtFrontendDswhController extends DswhController
      * @param string $errorMessage
      * @param string $campaignUid
      * @param string $subscriberUid
-     * @return bool|null False when Sendmux should retry the event
+     * @return bool|null False when Qubrics should retry the event
      */
     protected function processBounce(
         Campaign $campaign,
@@ -397,7 +397,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             (int)$subscriber->subscriber_id
         ));
         if (!mutex()->acquire($mutexKey, 10)) {
-            Yii::log('Sendmux webhook bounce lock unavailable for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook bounce lock unavailable for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
             return false;
         }
 
@@ -434,13 +434,13 @@ class SendmuxExtFrontendDswhController extends DswhController
 
                     if (!$existingBounce->save()) {
                         $transaction->rollback();
-                        Yii::log('Sendmux webhook bounce upgrade failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                        Yii::log('Qubrics webhook bounce upgrade failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
                         return false;
                     }
 
-                    Yii::log('Sendmux webhook bounce upgraded for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'info', 'sendmux.webhook');
+                    Yii::log('Qubrics webhook bounce upgraded for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'info', 'sendmux.webhook');
                 } else {
-                    Yii::log('Sendmux webhook duplicate bounce ignored for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'info', 'sendmux.webhook');
+                    Yii::log('Qubrics webhook duplicate bounce ignored for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'info', 'sendmux.webhook');
                 }
 
                 $bounceLog = $existingBounce;
@@ -452,7 +452,7 @@ class SendmuxExtFrontendDswhController extends DswhController
                 $bounceLog->bounce_type   = $bounceType;
                 if (!$bounceLog->save()) {
                     $transaction->rollback();
-                    Yii::log('Sendmux webhook bounce save failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                    Yii::log('Qubrics webhook bounce save failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
                     return false;
                 }
             }
@@ -465,7 +465,7 @@ class SendmuxExtFrontendDswhController extends DswhController
                 $bounceLog->bounce_type === CampaignBounceLog::BOUNCE_HARD
                 && !$this->ensureSubscriberSuppressed($subscriber, $bounceLog->message)
             ) {
-                Yii::log('Sendmux webhook hard-bounce blacklist failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook hard-bounce blacklist failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
                 return false;
             }
 
@@ -474,11 +474,11 @@ class SendmuxExtFrontendDswhController extends DswhController
             if ($transaction !== null && $transaction->getActive()) {
                 $transaction->rollback();
             }
-            Yii::log('Sendmux webhook bounce persistence failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook bounce persistence failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
             return false;
         } finally {
             if (!mutex()->release($mutexKey)) {
-                Yii::log('Sendmux webhook bounce lock release failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook bounce lock release failed for campaign: ' . $campaignUid . ', subscriber: ' . $subscriberUid, 'warning', 'sendmux.webhook');
             }
         }
     }
@@ -543,7 +543,7 @@ class SendmuxExtFrontendDswhController extends DswhController
             if ($transaction !== null && $transaction->getActive()) {
                 $transaction->rollback();
             }
-            Yii::log('Sendmux webhook suppression persistence check failed', 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook suppression persistence check failed', 'warning', 'sendmux.webhook');
             return false;
         }
     }
@@ -615,11 +615,11 @@ class SendmuxExtFrontendDswhController extends DswhController
             if ($transaction !== null && $transaction->getActive()) {
                 $transaction->rollback();
             }
-            Yii::log('Sendmux webhook feedback persistence check failed', 'warning', 'sendmux.webhook');
+            Yii::log('Qubrics webhook feedback persistence check failed', 'warning', 'sendmux.webhook');
             return false;
         } finally {
             if ($mutexKey !== null && !mutex()->release($mutexKey)) {
-                Yii::log('Sendmux webhook unsubscribe lock release failed', 'warning', 'sendmux.webhook');
+                Yii::log('Qubrics webhook unsubscribe lock release failed', 'warning', 'sendmux.webhook');
             }
         }
     }

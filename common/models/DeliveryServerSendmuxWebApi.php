@@ -6,15 +6,15 @@ if (!defined('MW_PATH')) {
 }
 
 /**
- * Sendmux Sending API Delivery Server Model
+ * Qubrics Sending API Delivery Server Model
  *
- * Handles email sending via Sendmux Sending API with automatic bounce
+ * Handles email sending via Qubrics Sending API with automatic bounce
  * and complaint handling through webhooks.
  *
  * @package MailWizz Extension
- * @author Sendmux Team <contact@sendmux.ai>
- * @link https://sendmux.ai
- * @copyright 2026 Sendmux
+ * @author Qubrics Team <contact@qubrics.com>
+ * @link https://qubrics.com
+ * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
  * @version 0.3.1
  */
@@ -22,17 +22,17 @@ if (!defined('MW_PATH')) {
 class DeliveryServerSendmuxWebApi extends DeliveryServer
 {
     /**
-     * Sendmux Sending API endpoint
+     * Qubrics Sending API endpoint
      */
     const EMAIL_PROXY_URL = 'https://smtp.sendmux.ai/api/v1/emails/send';
 
     /**
-     * Sendmux API hostname
+     * Qubrics API hostname
      */
     const EMAIL_PROXY_HOSTNAME = 'smtp.sendmux.ai';
 
     /**
-     * Sendmux API URL for sending emails
+     * Qubrics API URL for sending emails
      * @var string
      */
     public string $emailProxyUrl = self::EMAIL_PROXY_URL;
@@ -52,7 +52,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
     /**
      * @var string
      */
-    protected $_providerUrl = 'https://sendmux.ai/';
+    protected $_providerUrl = 'https://qubrics.com/';
 
     public function getTypeName(): string
     {
@@ -134,7 +134,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
     public function _validateSendingKey($attribute): void
     {
         if (!preg_match('/\Asmx_mbx_[A-Za-z0-9]{32}\z/', (string)$this->password)) {
-            $this->addError($attribute, t('servers', 'Enter a send-capable Sendmux mailbox key (starts with smx_mbx_).'));
+            $this->addError($attribute, t('servers', 'Enter a send-capable Qubrics mailbox key (starts with smx_mbx_).'));
         }
     }
 
@@ -155,7 +155,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
         }
 
         if (!preg_match('/\Awhsec_[A-Za-z0-9_-]+\z/', (string)$this->username)) {
-            $this->addError($attribute, t('servers', 'Enter the webhook signing secret shown by Sendmux (starts with whsec_).'));
+            $this->addError($attribute, t('servers', 'Enter the webhook signing secret shown by Qubrics (starts with whsec_).'));
         }
     }
 
@@ -177,8 +177,8 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
     public function attributeHelpTexts()
     {
         $texts = [
-            'password'       => t('servers', 'Your send-capable Sendmux mailbox key (starts with smx_mbx_). Create it under API Keys in Sendmux.'),
-            'webhook_secret' => t('servers', 'The reveal-once signing secret shown when you create the Sendmux webhook (starts with whsec_). Leave blank when editing to keep the saved secret.'),
+            'password'       => t('servers', 'Your send-capable Qubrics mailbox key (starts with smx_mbx_). Create it under API Keys in Qubrics.'),
+            'webhook_secret' => t('servers', 'The reveal-once signing secret shown when you create the Qubrics webhook (starts with whsec_). Leave blank when editing to keep the saved secret.'),
         ];
 
         return CMap::mergeArray(parent::attributeHelpTexts(), $texts);
@@ -252,7 +252,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
     }
 
     /**
-     * Send email via Sendmux Sending API
+     * Send email via Qubrics Sending API
      *
      * @param array $params
      * @return array
@@ -299,7 +299,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
                 $returnPath = 'bounce@' . $fromDomain;
             }
 
-            // Build base payload (Sendmux API format)
+            // Build base payload (Qubrics API format)
             $postData = [
                 'to'          => [
                     'email' => $toEmail,
@@ -350,7 +350,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
                 }
             }
 
-            // Create Bearer Auth header (Sendmux API key)
+            // Create Bearer Auth header (Qubrics API key)
             $authHeader = 'Bearer ' . $this->password;
 
             $requestHeaders = [
@@ -365,7 +365,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
                 $requestHeaders['Idempotency-Key'] = 'mailwizz-' . hash('sha256', $logicalSendId);
             }
 
-            // Send request to Sendmux API
+            // Send request to Qubrics API
             $response = (new GuzzleHttp\Client())->post($this->emailProxyUrl, [
                 'headers'   => $requestHeaders,
                 'timeout'   => (int)$this->timeout,
@@ -375,7 +375,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
             $responseBody = (string)$response->getBody();
             $responseData = json_decode($responseBody, true);
 
-            // Check for successful queuing (Sendmux API response format)
+            // Check for successful queuing (Qubrics API response format)
             if (isset($responseData['ok']) && $responseData['ok'] === true
                 && isset($responseData['data']['status']) && $responseData['data']['status'] === 'queued') {
                 $messageId = $responseData['data']['message_id'] ?? '';
@@ -392,7 +392,7 @@ class DeliveryServerSendmuxWebApi extends DeliveryServer
                 $responseBody = (string)$e->getResponse()->getBody();
                 $errorData = json_decode($responseBody, true);
 
-                // Sendmux error format: {"ok":false,"error":{"code":"...","message":"...","param":"..."}}
+                // Qubrics error format: {"ok":false,"error":{"code":"...","message":"...","param":"..."}}
                 if (isset($errorData['error']['message'])) {
                     $errorMessage = $errorData['error']['message'];
 

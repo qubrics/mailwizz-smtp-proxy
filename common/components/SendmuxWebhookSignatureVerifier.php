@@ -7,7 +7,7 @@ if (!defined('MW_PATH')) {
 }
 
 /**
- * Verifies Sendmux webhook signatures against the exact request body.
+ * Verifies Qubrics webhook signatures against the exact request body.
  */
 final class SendmuxWebhookSignatureVerifier
 {

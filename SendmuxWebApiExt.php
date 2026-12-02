@@ -1,15 +1,15 @@
 <?php defined('MW_PATH') || exit('No direct script access allowed');
 
 /**
- * Sendmux Sending API Extension
+ * Qubrics Sending API Extension
  *
- * Integrates MailWizz email marketing platform with Sendmux's email delivery service,
+ * Integrates the MailWizz email marketing platform with the Qubrics Sending API,
  * providing automatic bounce and complaint handling through webhooks.
  *
  * @package MailWizz Extension
- * @author Sendmux Team <contact@sendmux.ai>
- * @link https://sendmux.ai
- * @copyright 2026 Sendmux
+ * @author Qubrics Team <contact@qubrics.com>
+ * @link https://qubrics.com
+ * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
  * @version 0.3.1
  */
@@ -20,7 +20,7 @@ class SendmuxWebApiExt extends ExtensionInit
     public $name = 'Qubrics Sending API';
 
     // description of the extension as shown in backend panel
-    public $description = 'Send emails via the Sendmux Sending API with automatic bounce and complaint handling. Visit sendmux.ai for details.';
+    public $description = 'Send emails through the Qubrics Sending API with automatic bounce and complaint handling. Visit qubrics.com for details.';
 
     // current version of this extension
     public $version = '0.3.1';
@@ -29,13 +29,13 @@ class SendmuxWebApiExt extends ExtensionInit
     public $minAppVersion = '2.0.34';
 
     // the author name
-    public $author = 'Sendmux Team';
+    public $author = 'Qubrics Team';
 
     // author website
-    public $website = 'https://sendmux.ai';
+    public $website = 'https://qubrics.com';
 
     // contact email address
-    public $email = 'contact@sendmux.ai';
+    public $email = 'contact@qubrics.com';
 
     /**
      * in which apps this extension is allowed to run

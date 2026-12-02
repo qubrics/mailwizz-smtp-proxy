@@ -4,14 +4,14 @@ if (!defined('MW_PATH')) {
 }
 
 /**
- * Sendmux Sending API - Customer Delivery Server Form
+ * Qubrics Sending API - Customer Delivery Server Form
  *
- * Customer interface for configuring Sendmux Sending API delivery servers.
+ * Customer interface for configuring Qubrics Sending API delivery servers.
  *
  * @package MailWizz Extension
- * @author Sendmux Team <contact@sendmux.ai>
- * @link https://sendmux.ai
- * @copyright 2026 Sendmux
+ * @author Qubrics Team <contact@qubrics.com>
+ * @link https://qubrics.com
+ * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
  * @version 0.3.1
  */
@@ -137,8 +137,8 @@ if ($viewCollection->itemAt('renderContent')) {
                         <h4 class="modal-title"><?php echo IconHelper::make('info') . t('app', 'Info'); ?></h4>
                     </div>
                     <div class="modal-body">
-                        <strong><?php echo t('servers', 'Connect Sendmux:'); ?></strong><br />
-                        <?php echo t('servers', '1. Log in to your Sendmux dashboard at {url}', ['{url}' => '<a href="https://app.sendmux.ai" target="_blank">app.sendmux.ai</a>']); ?><br />
+                        <strong><?php echo t('servers', 'Connect Qubrics:'); ?></strong><br />
+                        <?php echo t('servers', '1. Log in to your Qubrics dashboard at {url}', ['{url}' => '<a href="https://app.qubrics.com" target="_blank">app.qubrics.com</a>']); ?><br />
                         <?php echo t('servers', '2. Under "API Keys", create a send-capable mailbox key. Paste the reveal-once smx_mbx_ value into Sending Key.'); ?><br />
                         <?php echo t('servers', '3. Save this delivery server once. It remains inactive while you connect signed feedback.'); ?><br />
                         <?php echo t('servers', '4. Under "Webhooks", create a webhook using this endpoint: {url}', ['{url}' => sprintf('<strong>%s</strong>', $server->getDswhUrl())]); ?><br />

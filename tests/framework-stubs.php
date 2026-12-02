@@ -335,6 +335,11 @@ class DeliveryServer
         return [];
     }
 
+    public function attributeHelpTexts()
+    {
+        return [];
+    }
+
     protected function beforeValidate()
     {
         return true;
