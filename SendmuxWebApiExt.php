@@ -11,7 +11,7 @@
  * @link https://qubrics.com
  * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
- * @version 0.3.1
+ * @version 0.3.2
  */
 
 class SendmuxWebApiExt extends ExtensionInit
@@ -23,7 +23,7 @@ class SendmuxWebApiExt extends ExtensionInit
     public $description = 'Send emails through the Qubrics Sending API with automatic bounce and complaint handling. Visit qubrics.com for details.';
 
     // current version of this extension
-    public $version = '0.3.1';
+    public $version = '0.3.2';
 
     // minimum app version
     public $minAppVersion = '2.0.34';

@@ -24,7 +24,7 @@ final class ExtensionMetadataTest extends TestCase
     {
         $extension = new SendmuxWebApiExt();
 
-        self::assertSame('0.3.1', $extension->version);
+        self::assertSame('0.3.2', $extension->version);
         self::assertSame('2.0.34', $extension->minAppVersion);
     }
 }

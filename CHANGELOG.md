@@ -2,6 +2,12 @@
 
 All notable changes to the Sendmux Sending API Extension will be documented in this file.
 
+## [0.3.2] - 2026-12-02
+
+### Changed
+
+- The MailWizz administrator and customer setup screens now use the Qubrics name and link to `app.qubrics.com`. Upgrade using the existing `sendmux-web-api.zip` download to keep your saved delivery servers.
+
 ## [0.3.1] - 2026-11-17
 
 ### Changed
