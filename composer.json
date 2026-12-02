@@ -1,13 +1,13 @@
 {
     "name": "sendmux/mailwizz-sendmux-web-api",
-    "description": "Sendmux Sending API Extension for MailWizz - Integrates email delivery with automatic bounce and complaint handling",
+    "description": "Qubrics Sending API Extension for MailWizz - Integrates email delivery with automatic bounce and complaint handling",
     "type": "mailwizz-extension",
     "license": "FSL-2.0",
     "authors": [
         {
-            "name": "Sendmux Team",
-            "email": "contact@sendmux.ai",
-            "homepage": "https://sendmux.ai"
+            "name": "Qubrics Team",
+            "email": "contact@qubrics.com",
+            "homepage": "https://qubrics.com"
         }
     ],
     "keywords": [
@@ -16,11 +16,11 @@
         "delivery",
         "bounce-handling",
         "webhooks",
-        "sendmux"
+        "qubrics"
     ],
-    "homepage": "https://sendmux.ai",
+    "homepage": "https://qubrics.com",
     "support": {
-        "email": "contact@sendmux.ai",
+        "email": "contact@qubrics.com",
         "source": "https://github.com/qubrics/mailwizz-smtp-proxy"
     },
     "require": {

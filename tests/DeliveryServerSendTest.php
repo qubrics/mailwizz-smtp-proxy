@@ -15,14 +15,25 @@ final class DeliveryServerSendTest extends TestCase
         GuzzleHttp\Client::$requests = [];
     }
 
-    public function testCampaignSendAddsStableIdempotencyKey(): void
+    protected function tearDown(): void
     {
-        $server = new DeliveryServerSendmuxWebApi();
-        $server->server_id = 42;
-        $server->password = 'smx_mbx_test-key';
-        $server->from_email = 'sender@example.com';
-        $server->from_name = 'Sender';
-        $server->timeout = 30;
+        DeliveryServer::$typedFound = null;
+    }
+
+    public function testSavedCampaignServerSendsWithStableIdempotencyKey(): void
+    {
+        $savedServer = new DeliveryServerSendmuxWebApi();
+        $savedServer->server_id = 42;
+        $savedServer->type = 'sendmux-web-api';
+        $savedServer->isNewRecord = false;
+        $savedServer->password = 'smx_mbx_test-key';
+        $savedServer->from_email = 'sender@example.com';
+        $savedServer->from_name = 'Sender';
+        $savedServer->timeout = 30;
+        DeliveryServer::$typedFound = $savedServer;
+
+        $server = DeliveryServerSendmuxWebApi::model()->findByPk(42);
+        self::assertInstanceOf(DeliveryServerSendmuxWebApi::class, $server);
 
         $result = $server->send([
             'from' => 'sender@example.com',
@@ -35,6 +46,7 @@ final class DeliveryServerSendTest extends TestCase
 
         self::assertSame(['message_id' => 'eml_test'], $result);
         self::assertCount(1, GuzzleHttp\Client::$requests);
+        self::assertSame('https://smtp.sendmux.ai/api/v1/emails/send', GuzzleHttp\Client::$requests[0]['url']);
         self::assertSame(
             'mailwizz-80f42d364225e43ff9fafba401e243618a21558d45254a0b1436b2e0b29b44a2',
             GuzzleHttp\Client::$requests[0]['options']['headers']['Idempotency-Key'] ?? null
