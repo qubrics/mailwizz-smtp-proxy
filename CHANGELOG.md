@@ -2,6 +2,12 @@
 
 All notable changes to the Sendmux Sending API Extension will be documented in this file.
 
+## [0.3.3] - 2026-12-19
+
+### Fixed
+
+- Webhook signatures are read from `X-Qubrics-Signature`, the only signature header Qubrics now sends, with `X-Sendmux-Signature` as a fallback. Without this, every webhook was rejected with HTTP 401. Upgrade using the existing `sendmux-web-api.zip` download to keep your saved delivery servers.
+
 ## [0.3.2] - 2026-12-02
 
 ### Changed

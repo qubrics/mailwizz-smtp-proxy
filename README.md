@@ -104,7 +104,7 @@ A range changes the active throughput cap. It is not a random delay applied inde
 | `message.bounced` with `Undetermined` | Records an internal bounce. |
 | `message.complained` | Applies MailWizz feedback-loop handling and blacklists the subscriber. |
 
-The extension verifies `X-Sendmux-Signature` against the exact request body before reading the event. Feedback is applied only when the campaign, subscriber and webhook delivery server match a current or archived MailWizz delivery record. For the same campaign and subscriber, a stronger bounce classification replaces an earlier one. The extension ignores matching or weaker duplicates. Feedback without MailWizz campaign and subscriber identifiers cannot be applied to a campaign record.
+The extension verifies `X-Qubrics-Signature` (or the older `X-Sendmux-Signature` when that is absent) against the exact request body before reading the event. Feedback is applied only when the campaign, subscriber and webhook delivery server match a current or archived MailWizz delivery record. For the same campaign and subscriber, a stronger bounce classification replaces an earlier one. The extension ignores matching or weaker duplicates. Feedback without MailWizz campaign and subscriber identifiers cannot be applied to a campaign record.
 
 ## Qubrics developer tools
 
