@@ -12,7 +12,7 @@ Yii::import('frontend.controllers.DswhController');
  * @link https://qubrics.com
  * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
- * @version 0.3.2
+ * @version 0.3.3
  */
 
 class SendmuxExtFrontendDswhController extends DswhController
@@ -139,7 +139,11 @@ class SendmuxExtFrontendDswhController extends DswhController
             return;
         }
 
-        $signature = (string)request()->getServer('HTTP_X_SENDMUX_SIGNATURE', '');
+        // Qubrics sends only X-Qubrics-Signature; X-Sendmux-Signature is the pre-rebrand name.
+        $signature = (string)request()->getServer('HTTP_X_QUBRICS_SIGNATURE', '');
+        if ($signature === '') {
+            $signature = (string)request()->getServer('HTTP_X_SENDMUX_SIGNATURE', '');
+        }
         $webhookSecret = (string)$server->username;
         if (!SendmuxWebhookSignatureVerifier::verify($rawBody, $signature, $webhookSecret)) {
             Yii::log('Qubrics webhook signature verification failed', 'warning', 'sendmux.webhook');

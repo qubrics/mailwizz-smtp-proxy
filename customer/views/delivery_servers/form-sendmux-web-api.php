@@ -13,7 +13,7 @@ if (!defined('MW_PATH')) {
  * @link https://qubrics.com
  * @copyright 2026 Jonah and Associates Pty Ltd
  * @license FSL-2.0 (Functional Source License 2.0)
- * @version 0.3.2
+ * @version 0.3.3
  */
 
 /** @var Controller $controller */

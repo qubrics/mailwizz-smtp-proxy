@@ -185,6 +185,48 @@ final class SendmuxWebhookControllerTest extends TestCase
         self::assertSame(1, FakeRequest::$rawBodyCalls);
     }
 
+    /**
+     * @dataProvider signatureHeaderProvider
+     */
+    public function testSignatureIsAcceptedFromQubricsAndLegacyHeaders(string $header): void
+    {
+        $secret = 'whsec_controller-test';
+        $this->arrangeMatchedCampaign($secret);
+        $body = '{}';
+        FakeRequest::$rawBody = $body;
+        FakeRequest::$server['CONTENT_LENGTH'] = (string)strlen($body);
+        FakeRequest::$server[$header] = 'sha256=' . hash_hmac('sha256', $body, $secret);
+
+        (new SendmuxExtFrontendDswhController())->actionIndex(7);
+
+        self::assertSame(200, Response::$statusCode);
+    }
+
+    /**
+     * @dataProvider signatureHeaderProvider
+     */
+    public function testWrongSignatureIsRejectedFromQubricsAndLegacyHeaders(string $header): void
+    {
+        $secret = 'whsec_controller-test';
+        $this->arrangeMatchedCampaign($secret);
+        $body = '{}';
+        FakeRequest::$rawBody = $body;
+        FakeRequest::$server['CONTENT_LENGTH'] = (string)strlen($body);
+        FakeRequest::$server[$header] = 'sha256=' . str_repeat('0', 64);
+
+        (new SendmuxExtFrontendDswhController())->actionIndex(7);
+
+        self::assertSame(401, Response::$statusCode);
+    }
+
+    public function signatureHeaderProvider(): array
+    {
+        return [
+            'X-Qubrics-Signature' => ['HTTP_X_QUBRICS_SIGNATURE'],
+            'X-Sendmux-Signature' => ['HTTP_X_SENDMUX_SIGNATURE'],
+        ];
+    }
+
     public function testMissingContentLengthIsRejectedBeforeBodyRead(): void
     {
         $secret = 'whsec_controller-test';
