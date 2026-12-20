@@ -112,7 +112,7 @@ At Qubrics, we're building Marketing APIs for AI. Gateway will route requests li
 
 - **[Agent mailboxes](https://qubrics.com/product/inboxes/)** let agents receive, search, organise and reply to email. See the [mailbox guide](https://qubrics.com/docs/mailboxes).
 - **[Qubrics MCP](https://qubrics.com/docs/ai-integrations/mcp)** connects AI clients to authorised Management, Mailbox and Sending tools. Connect to `https://mcp.qubrics.com/mcp` or install [`qubrics-mcp` from PyPI](https://pypi.org/project/qubrics-mcp/).
-- **[Qubrics CLI](https://qubrics.com/docs/developer-tools/cli)** manages sending accounts, mailboxes and email workflows from the terminal. Install [`@qubrics/cli`](https://www.npmjs.com/package/@qubrics/cli) or use [Snap](https://snapcraft.io/sendmux).
+- **[Qubrics CLI](https://qubrics.com/docs/developer-tools/cli)** manages sending accounts, mailboxes and email workflows from the terminal. Install [`@qubrics/cli`](https://www.npmjs.com/package/@qubrics/cli) or use [Snap](https://snapcraft.io/qubrics).
 - **[Qubrics SDKs](https://qubrics.com/docs/developer-tools/sdks)** include [`@qubrics/sending`](https://www.npmjs.com/package/@qubrics/sending), [`@qubrics/mailbox`](https://www.npmjs.com/package/@qubrics/mailbox) and [`@qubrics/management`](https://www.npmjs.com/package/@qubrics/management). Browse the [SDK, CLI and MCP source](https://github.com/qubrics/qubrics-sdk).
 
 ## Frequently asked questions
